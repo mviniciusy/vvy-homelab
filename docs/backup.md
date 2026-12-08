@@ -19,7 +19,7 @@
 | CTID | 105 |
 | Hostname | backup-manager |
 | IP | <BACKUP_MANAGER_IP> |
-| CPU | 2 cores |
+| CPU | 4 cores (2 → 4 em 21/11/2026) |
 | RAM | 8192 MiB + 512 MiB swap (OOM em 512 MiB com rclone --transfers=4) |
 | Storage | nvme128, rootfs 4GB |
 | OS | Debian 12 (Bookworm) |
@@ -69,6 +69,28 @@
 | Senha | <RCLONE_RCD_PASSWORD> |
 | Servico systemd | rclone-rcd.service (enable + active) |
 
+## vvy-backup (app web, CT 105) — 21/11/2026
+
+Painel para agendar, rodar, simular e acompanhar **todos** os backups. Mesmo formato espelhado no Drive (nada é reenviado).
+- URL: http://<BACKUP_MANAGER_IP>:8080 — login em `/etc/vvy-backup.env` (CT 105)
+- Serviço `vvy-backup.service`, binário `/usr/local/bin/vvy-backup`, banco `/var/lib/vvy-backup/vvy-backup.db`
+- `rclone-rcd.service` ganhou `--drive-chunk-size 64M`
+- Código e planejamento: `C:\1 Projetos\3 Servidores\vvy\ProjetoBackupManager`
+
+| Job no app | Quem agenda | Como |
+|---|---|---|
+| HD-WD-1TB (SEG 03:00) | app | rclone rcd, mesmo destino e lixeira do antigo `sync_wd1tb.sh` |
+| HD-WD500GB (TER 03:00) | app | idem `sync_wd500gb.sh`, agora **excluindo `/vzdump/**`** (os vzdumps já vão por `snapshot_*.sh`) |
+| Lixeira (DOM 04:00) | app | idem `clean_lixeira.sh` (apaga com 14d+ de idade do arquivo) |
+| Config Proxmox, Snapshot semanal, Snapshot mensal, Pastas do /root | cron do host | crontab chama `bm-run "<nome>" <script>`, que roda o script e informa o resultado ao app |
+
+- Crontab do CT 105: as 3 linhas antigas ficaram comentadas (`# migrado para o vvy-backup...`). Backup: `/root/crontab.bak.20261121` (no CT).
+- Crontab do host: backup em `/root/crontab.bak.20261121`. O mensal agora é `30 1 8-14 * * [ "$(date +\%u)" = 7 ] && bm-run ...` (só no 2º domingo; a guarda do script continua).
+- `bm-run`: `/root/scripts/backup/bm-run`; credenciais em `/root/.config/vvy-backup.env` (600). Se o app estiver fora do ar, o backup roda igual e só fica um aviso no log.
+- `sync_snapshots.sh` (CT 105) não está em nenhum cron e não entrou no app.
+- **Atenção:** `sync_wd1tb.sh --dry-run` NÃO simula (só escreve no log e faz o sync de verdade). Use **Simular** no app.
+- 21/11/2026: apagados `HD-WD500GB/vzdump/` (70 GB, cópia repetida) e `SSD-NVMe-128GB/CT-104-hermes-agent/` (12,6 GB) do Drive (foram para a lixeira do Google, 30 dias), e os `vzdump-lxc-104-*` locais (16 GB).
+
 ## Scripts de backup
 
 Scripts executados no **CT 105** (rclone sync dos HDs):
@@ -116,7 +138,7 @@ Scripts executados no **host vvy** (vzdump + tar + sync para CT 105):
 
 ### Backup diário do CT 104: removido (03/11/2026)
 
-O CT 104 foi destruído e o job `snapshot_hermes.sh` (vzdump diário às 02:45) saiu do crontab; o script foi movido para `/root/scripts/backup/desativados/`. Os 3 backups completos mais recentes do CT 104 (31/10 a 02/11, ~6 GB cada) e restos de execuções interrompidas continuam em `backup-dump` sem rotação; as cópias no Google Drive (pasta `CT-104-hermes-agent/`) serão apagadas manualmente.
+O CT 104 foi destruído e o job `snapshot_hermes.sh` (vzdump diário às 02:45) saiu do crontab; o script foi movido para `/root/scripts/backup/desativados/`. Os backups do CT 104 (locais e no Drive) foram apagados em 21/11/2026.
 
 ### snapshot_semanal.sh (host vvy) — Fase 5
 

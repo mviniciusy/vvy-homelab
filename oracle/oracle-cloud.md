@@ -183,7 +183,7 @@ Verificado Nov/2026:
 |Docker Compose|v5.3.1|plugin|
 |Tailscale|1.102.2|conectado, `--accept-routes`|
 |fail2ban|1.0.2|jail sshhd ativo|
-|Containers|vaultwarden + caddy|rodando (healthy)|
+|Containers|vaultwarden, caddy, gemini-web-to-api (127.0.0.1:4981), muse2api (127.0.0.1:18610)|rodando; muse2api detalhado na seção 12|
 |OpenBot|0.59.0|ativo (ver seção 11 e `docs/openbot.md`)|
 |OpenCode CLI|1.19.5|instalado (usuário `ubuntu`)|
 |Samba|4.x (Ubuntu 24.04)|compartilhamento `oracle` (`/home/ubuntu`) só no IP do Tailscale; `nmbd` desativado|
@@ -255,3 +255,30 @@ chpasswd:
 | Provedores no app | NVIDIA NIM (NV1 a NV3, personalizados) e OpenCode; modelos gratuitos `opencode/*-free` dividem uma cota compartilhada e podem falhar |
 
 Comandos: `sudo openbot status`, `sudo openbot logs -f`, `sudo openbot restart`, `sudo openbot update`, `systemd-cgtop`. Detalhes e pitfalls: `PROXMOX_VVY.md` seção 20.8 e a skill `proxmox-ai-integration`.
+
+
+---
+
+## 12. muse2api (wrapper OpenAI do muse.ai web)
+
+Instalado em 08/Dez/2026. Wrapper NÃO oficial do muse.ai web (Python 3.11 + FastAPI, Chromium headless via CDP) que expõe uma API compatível com OpenAI. Uso pessoal/teste; pode violar os termos do muse.ai e a conta usada pode ser bloqueada.
+
+| Item | Valor |
+|---|---|
+| Repositório | `https://github.com/czg86389-hub/muse2api` (branch `main`, v1.6.12, commit `ba547d0`) |
+| Diretório | `/opt/muse2api` (dono `ubuntu`) |
+| Container | `muse2api`, imagem `muse2api:latest` (build local ARM64), `restart: always`, `init: true`, `shm_size: 2gb` |
+| Porta | container `18610`; host `127.0.0.1:18610` (CDP interna `19210`, não publicada) |
+| Acesso | somente Tailscale: `tailscale serve --bg --tcp 18610 tcp://127.0.0.1:18610`; painel em `http://<TAILSCALE_ORACLE_VM_IP>:18610/admin` |
+| Firewall | nenhuma porta pública aberta (OCI Security List e iptables intocados) |
+| Chave | `MUSE2API_KEY` (prefixo `m2a_`) em `/opt/muse2api/.env` (modo 600); valor não documentado |
+| Dados | `/opt/muse2api/data` (cookies da conta, mídia, logs); incluir em backup |
+| Config | `CONCURRENCY=2`, `CHAT_TIMEOUT=300`, `IMAGE_TIMEOUT=240`, `VIDEO_TIMEOUT=600`, `REF_IMAGE_LOCAL_FILES=0`, `REF_IMAGE_PRIVATE_FETCH=0`, `ESTIMATE_USAGE=0`, `PUBLIC_BASE` vazio |
+
+Desvios do `docker-compose.yml` original (arquivo versionado pelo git local, ver `git diff`): porta presa em `127.0.0.1` e `env_file: .env` (sem ele o compose não repassava `.env` ao container e CONCURRENCY e as flags de segurança seriam ignorados).
+
+Endpoints: `/v1/chat/completions`, `/v1/responses`, `/v1/messages` (Anthropic, só texto, sem tool calling), `/v1/images/generations`, `/v1/images/edits`, `/v1/videos` (assíncrono), `/v1/media/{filename}`. Stateless: cada chamada reenvia o histórico em `messages`.
+
+Importação da conta: extensão em `/opt/muse2api/extension/` (copiar para o PC), carregar em `chrome://extensions` (modo desenvolvedor), logado no muse.ai, base URL `http://<TAILSCALE_ORACLE_VM_IP>:18610` e a API Key, importar.
+
+Operação: `cd /opt/muse2api && docker compose ps | logs -f --tail=100 | restart`. O painel tem botão de atualização online que baixa código do GitHub; use só conscientemente.
