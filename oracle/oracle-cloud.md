@@ -265,7 +265,7 @@ Instalado em 08/Dez/2026. Wrapper NÃO oficial do muse.ai web (Python 3.11 + Fas
 
 | Item | Valor |
 |---|---|
-| Repositório | `https://github.com/czg86389-hub/muse2api` (branch `main`, v1.6.12, commit `ba547d0`) |
+| Repositório | `https://github.com/czg86389-hub/muse2api` (branch `main`, v1.6.14, commit `ba547d0`) |
 | Diretório | `/opt/muse2api` (dono `ubuntu`) |
 | Container | `muse2api`, imagem `muse2api:latest` (build local ARM64), `restart: always`, `init: true`, `shm_size: 2gb` |
 | Porta | container `18610`; host `127.0.0.1:18610` (CDP interna `19210`, não publicada) |

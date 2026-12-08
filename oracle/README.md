@@ -133,7 +133,7 @@ ssh root@<TAILSCALE_VVV_IP>  # vvy via Tailscale
 | Docker Compose | v5.3.1 | Orquestração |
 | Tailscale | 1.102.2 | VPN mesh — `--accept-routes` ativo |
 | fail2ban | 1.0.2 | Proteção SSH |
-| muse2api | 1.6.12 | API compatível com OpenAI sobre o muse.ai web (container, só Tailscale, porta 18610) — ver `oracle/oracle-cloud.md` seção 12 |
+| muse2api | 1.6.14 | API compatível com OpenAI sobre o muse.ai web (container, só Tailscale, porta 18610) — ver `oracle/oracle-cloud.md` seção 12 |
 | wakeonlan | — | Envio de magic packet WoL |
 | OpenBot | 0.59.0 | Servidor de agentes de IA (serviço `openbot.service`, limite 12 GB / 3 cores) |
 | OpenCode CLI | 1.19.5 | Agente de código no terminal |
