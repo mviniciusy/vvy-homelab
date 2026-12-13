@@ -183,7 +183,7 @@ Verificado Nov/2026:
 |Docker Compose|v5.3.1|plugin|
 |Tailscale|1.102.2|conectado, `--accept-routes`|
 |fail2ban|1.0.2|jail sshhd ativo|
-|Containers|vaultwarden, caddy, gemini-web-to-api (127.0.0.1:4981)|rodando (muse2api removido em Dez/2026)|
+|Containers|vaultwarden, caddy|rodando (`muse2api` e `gemini-web-to-api` removidos em Dez/2026)|
 |OpenBot|0.59.0|`openbot.service` inativo em Dez/2026 (ver seção 11 e `oracle/openbot.md`)|
 |OpenCode CLI|1.19.5|instalado (usuário `ubuntu`)|
 |Samba|4.x (Ubuntu 24.04)|compartilhamento `oracle` (`/home/ubuntu`) só no IP do Tailscale; `nmbd` desativado|

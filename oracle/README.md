@@ -134,7 +134,6 @@ ssh root@<TAILSCALE_VVV_IP>  # vvy via Tailscale
 | Tailscale | 1.102.2 | VPN mesh — `--accept-routes` ativo |
 | fail2ban | 1.0.2 | Proteção SSH |
 | wakeonlan | — | Envio de magic packet WoL |
-| gemini-web-to-api | — | API compatível OpenAI em `127.0.0.1:4981` (exposta só via `tailscale serve`) |
 | OpenBot | 0.59.0 | Servidor de agentes de IA (`openbot.service` inativo em Dez/2026, limite 12 GB / 3 cores) |
 | OpenCode CLI | 1.19.5 | Agente de código no terminal |
 | Samba | 4.x | Compartilhamento `oracle` só pelo Tailscale (nunca pela internet) |
