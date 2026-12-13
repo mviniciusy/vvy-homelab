@@ -1,6 +1,6 @@
 # BIOS QIYIDA X79 — Configuração e Alterações
 
-**Servidor:** vvy (Proxmox VE 9.2.5)
+**Servidor:** vvy (Proxmox VE 9.2.32)
 **Placa-mãe:** QIYIDA X79 (AMI BIOS 4.6.5.4, Project Version X79V3 0.01 x64)
 **CPU:** Intel Xeon E5-2470 v2 (10C/20T, 2.40GHz, LGA 1356, Ivy Bridge-EP, 95W TDP)
 **RAM:** 24GB DDR3 ECC (16GB Micron channel 1 slot 0 + 8GB Samsung channel 3 slot 0)

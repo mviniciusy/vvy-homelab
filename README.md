@@ -67,7 +67,7 @@ graph TB
 | Documento                                          | Descrição                                                                                 |
 | -------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | [Hardware](docs/hardware.md)                       | Especificações do servidor (Xeon E5-2470 v2, RAM, SSDs) e do cliente                      |
-| [Proxmox Setup](docs/proxmox-setup.md)             | Virtualização Proxmox VE 9.2.11, containers LXC e VMs                                      |
+| [Proxmox Setup](docs/proxmox-setup.md)             | Virtualização Proxmox VE 9.2.32, containers LXC e VMs                                      |
 | [Storage](docs/storage.md)                         | HDs de dados, pontos de montagem e UUIDs                                                  |
 | [Networking](docs/networking.md)                   | VPN Tailscale, nós, subnet router e acesso remoto                                         |
 | [Backup](docs/backup.md)                           | Sistema de backup — rclone + Google Drive 2TB (CT 105)                                    |
@@ -78,8 +78,8 @@ graph TB
 | [Terraform](docs/terraform-proxmox.md)             | Infraestrutura como Código — provisionamento Proxmox                                      |
 | [Ansible](docs/ansible-proxmox.md)                 | Configuração como Código — automação de tarefas                                           |
 | [Oracle Cloud](oracle/oracle-cloud.md)             | VM vvy-vnic na Oracle Cloud — Arm A1 Flex 4 OCPU / 24 GB (conta PAYG, shape dentro do free), extensão remota do homelab           |
-| [OpenBot](docs/openbot.md)                         | OpenBot e OpenCode na VM Oracle — instalação, operação, acesso à casa e pitfalls |
-| [Samba da Oracle](docs/oracle-samba.md)             | Compartilhamento `J:` da VM Oracle pelo Tailscale — tutorial, configuração e troubleshooting |
+| [OpenBot](oracle/openbot.md)                         | OpenBot e OpenCode na VM Oracle — instalação, operação, acesso à casa e pitfalls |
+| [Samba da Oracle](oracle/oracle-samba.md)             | Compartilhamento `J:` da VM Oracle pelo Tailscale — tutorial, configuração e troubleshooting |
 | [BIOS vvy](docs/bios-vvy.md)                       | Configuração completa da BIOS QIYIDA X79 — C-states, power limits, QPI, ACPI              |
 
 ---
