@@ -12,6 +12,8 @@
 |---|---|---|---|---|---|
 |Intel Xeon E5-2470 v2|10|20 (HT)|2.40 GHz|3.2 GHz|25 MiB|
 
+> **Dez/2026:** Turbo Boost desativado via sistema (`no_turbo=1`, teto em 2.40 GHz) e governor em `schedutil` via `cpu-no-turbo.service` para mitigar aquecimento/droop do VRM da QIYIDA X79. Detalhes em [bios-vvy.md](bios-vvy.md).
+
 ### Memória RAM
 
 | Total | Tipo | Slot 1 | Slot 2 | ECC |

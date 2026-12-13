@@ -476,6 +476,17 @@ Objetivo: eliminar flutuação de QPI que pode causar hard freeze em idle. A BIO
 
 ---
 
+### Mitigação via Sistema Operacional (12/Dez/2026) — Turbo Boost e Governor
+
+Após novo reboot abrupto em carga com múltiplos cores (12/Dez/2026 às 20:02), optou-se por limitar o teto de frequência diretamente no Linux/Proxmox (sem necessidade de alterar a BIOS novamente), reduzindo o consumo de pico e o aquecimento do VRM sem heatsink:
+
+- **Turbo Boost desativado (`no_turbo=1`):** `/sys/devices/system/cpu/intel_pstate/no_turbo` = `1` (teto travado em **2.40 GHz**, eliminando bursts até 3.20 GHz).
+- **Governor alterado:** `/etc/default/cpufrequtils` atualizado de `performance` para **`schedutil`** (clock cai para 1.20 GHz em repouso, reduzindo a temperatura de base do VRM).
+- **Persistência:** serviço `/etc/systemd/system/cpu-no-turbo.service` habilitado (`After=multi-user.target`, `RemainAfterExit=yes`).
+- **Validação (teste 2 cores em 100% por 5s):** máximo observado `2.399.988 kHz` (~2.40 GHz), core ocioso em `1.200.000 kHz` (1.20 GHz), `Package id 0` em `+47.0 °C`.
+
+---
+
 ## 4. Configuração ATUAL da BIOS (resumo pós-alterações)
 
 ### CPU Power Management (estado atual)
@@ -596,6 +607,7 @@ Todas as alterações são reversíveis via BIOS:
 | `intel_idle.max_cstate=1` no GRUB | Re-adicionar em `/etc/default/grub` + `update-grub` |
 | CPU C6 Report | Voltar para Enabled |
 | Package C State limit | Voltar para No Limit |
+| Turbo Boost / Governor (OS) | `systemctl disable --now cpu-no-turbo.service`, `no_turbo=0`, `GOVERNOR="performance"` em `/etc/default/cpufrequtils` |
 
 ## 7. Referências
 
