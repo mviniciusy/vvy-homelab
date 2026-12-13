@@ -71,7 +71,6 @@ Testado em 03/Nov/2026: `ssh vvy` e `ssh docker-vm` funcionam a partir da Oracle
 
 - No host Proxmox o `/root/.ssh/authorized_keys` é um **link para `/etc/pve/priv/authorized_keys`**: editar sempre com `>>` ou em arquivo temporário (nunca redirecionar para o próprio arquivo).
 - Chaves autorizadas hoje no host: notebook (RSA e ed25519), `root@vvy`, `root@n8n` (container destruído, pode sair), `ubuntu@vvy-vnic` (Oracle, usada pelo WoL) e `openbot@vvy-vnic`.
-- A Oracle também alcança a VM 200 por serviços HTTP: OmniRoute (`:20130`), Gemini-FastAPI (`:4981`) e SearXNG (`:8888`), sem consumidor configurado no OpenBot por enquanto.
 - Revogar o acesso: remover a linha `openbot@vvy-vnic` do `authorized_keys` do host e da VM 200.
 
 Riscos aceitos: um agente com root no host e na VM pode alterar ou apagar qualquer coisa nos dois. Se for necessário reduzir, trocar por usuário com `sudo` restrito ou por token de API do Proxmox com papel limitado.
@@ -124,4 +123,3 @@ Cuidados ao mexer nos pacotes da VM: não rodar `autoremove` sem conferir o que 
 - Backup dos dados do OpenBot e do Vaultwarden (a Oracle ainda não entra no backup).
 - Avaliar acesso mais restrito ao host (token com papel limitado) em vez de root.
 - Desativar autenticação por senha no `sshd` da Oracle.
-- Consumo opcional do OmniRoute, Gemini-FastAPI e SearXNG (VM 200) como provedores do OpenBot.
